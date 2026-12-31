@@ -1,5 +1,11 @@
 # MarkDownload (Unofficial MV3 Build) / MarkDownload 非官方 MV3 版本
 
+> ## 本版本由 vikingcabin 修改并维护
+>
+> 本版本由 **vikingcabin** 修改并维护, 是基于上游 MarkDownload 3.4.0 的社区 Manifest V3 改版。**非官方发布**, 与上游作者之间不存在隶属、合作或背书关系。
+>
+> **下载安装包**: [Releases](https://github.com/vikingcabin/markdownload-mv3-community/releases) — 当前为 [v3.4.1](https://github.com/vikingcabin/markdownload-mv3-community/releases/tag/v3.4.1), 资产文件 `markdownload_-_markdown_web_clipper-3.4.1.zip`。
+
 > Based on MarkDownload 3.4.0 by Gordon Pedersen. This is an unofficial community rebuild for Chrome Manifest V3 with bug fixes.
 > 基于 Gordon Pedersen 的 MarkDownload 3.4.0。此版本为社区维护的 Chrome Manifest V3 兼容版并包含若干修复。
 
