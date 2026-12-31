@@ -4,7 +4,7 @@
 >
 > 本版本由 **vikingcabin** 修改并维护, 是基于上游 MarkDownload 3.4.0 的社区 Manifest V3 改版。**非官方发布**, 与上游作者之间不存在隶属、合作或背书关系。
 >
-> **下载安装包**: [Releases](https://github.com/vikingcabin/markdownload-mv3-community/releases) — 当前为 [v3.4.1](https://github.com/vikingcabin/markdownload-mv3-community/releases/tag/v3.4.1), 资产文件 `markdownload_-_markdown_web_clipper-3.4.1.zip`。
+> **下载安装包**: [Releases](https://github.com/vikingcabin/markdownload-mv3-community/releases) — 当前为 [v3.5.0](https://github.com/vikingcabin/markdownload-mv3-community/releases/tag/v3.5.0), 提供两个固定语言包 `markdownload_-_markdown_web_clipper-3.5.0-zh_CN.zip`(界面固定中文) 与 `markdownload_-_markdown_web_clipper-3.5.0-en.zip`(界面固定英文)。不清楚装哪个, 见下方[选择哪个版本](#选择哪个版本--which-package-to-install)。
 
 > Based on MarkDownload 3.4.0 by Gordon Pedersen. This is an unofficial community rebuild for Chrome Manifest V3 with bug fixes.
 > 基于 Gordon Pedersen 的 MarkDownload 3.4.0。此版本为社区维护的 Chrome Manifest V3 兼容版并包含若干修复。
@@ -26,7 +26,10 @@ Original project: [MarkDownload - Markdown Web Clipper](https://github.com/death
 * Context menu toggles now tolerate Chrome’s lack of tab context menus.
   右键菜单切换项在 Chrome 不支持标签页菜单时不再报错。
 
-本仓库仅在原项目基础上提供 MV3 兼容适配與少量修复, 不新增功能設計。
+* Since 3.5.0 the UI ships in two fixed-language builds (Simplified Chinese / English), see “Which package to install”.
+  自 3.5.0 起界面提供中文与英文两个固定语言包, 详见「选择哪个版本」。
+
+除界面本地化 (3.5.0 新增) 与 MV3 兼容适配、缺陷修复之外, 本仓库不新增其他功能设计, 其余行为与上游一致。
 
 ## Credits & License / 致谢与许可
 
@@ -67,7 +70,7 @@ Original project: [MarkDownload - Markdown Web Clipper](https://github.com/death
 * MathJax 页面剪藏: `URL.createObjectURL` 在 service worker 中不可用, 数学公式元素 id 改用 `crypto.randomUUID()` 生成 (取值与原 blob URL 末 36 位等价)。
 * 长文档落盘: markdown 的 data URL 由展开式 `btoa(String.fromCharCode(...data))` 改为按 `0x8000` 字节分块编码, 避免大文件时展开超大数组导致调用栈溢出 (RangeError)。
 
-**版本**: `3.4.1`, `version_name` 为 `3.4.1-community`。补丁级版本号表示 "在 3.4.0 基础上修复缺陷", 后缀仅用于区分社区版本。
+**版本**: 当前为 `3.5.0`。两个安装包的 `version_name` 分别为 `3.5.0-community-zh`(中文包) 与 `3.5.0-community`(英文包)。`3.5.0` 相对 `3.4.1` 属 minor 版本 (新增界面多语言能力), 各版本演进与改动见仓库根目录 [CHANGELOG.md](CHANGELOG.md)。
 
 **仓库历史说明**: 2026-12-31 本仓库把 `node_modules`(12,326 个文件, 约 107MB)与 `.DS_Store` 从**全部历史**中移除, 并因此重写了提交历史。由此带来的后果:
 
@@ -107,19 +110,39 @@ Both zips are generated from the same source tree by `build_packages.py` in the 
 * `background/dom-parser.js`: Worker 侧 `DOMParser` 兼容层。
 * `background/xmldom.min.js`: 精简 XML DOM 兜底实现。
 
+## 选择哪个版本 / Which package to install
+
+同一份源码产出两个**固定语言**安装包, 版本同为 `3.5.0`, 功能完全一致, 差别只在界面文案。两个包的界面语言各自固定, **不随浏览器界面语言变化**。
+
+| 安装包 | 界面语言 | `default_locale` | `version_name` | 体积 | sha256 (前 16 位) |
+| --- | --- | --- | --- | --- | --- |
+| `markdownload_-_markdown_web_clipper-3.5.0-zh_CN.zip` | 固定中文 | `zh_CN` | `3.5.0-community-zh` | 606,300 字节 (592.1 KB) | `19895bef2909b428` |
+| `markdownload_-_markdown_web_clipper-3.5.0-en.zip` | 固定英文 (美式) | `en` | `3.5.0-community` | 605,589 字节 (591.4 KB) | `e04e6ec64b29d067` |
+
+* **日常只装一个**即可, 界面看哪个顺眼就装哪个。
+* 两个包可以**同时安装**: 解压到不同目录就会得到不同的扩展 ID, 互不覆盖。
+* 但两个包的快捷键建议值相同 (`Alt+Shift+M` / `Alt+Shift+D` / `Alt+Shift+C` / `Alt+Shift+L`), 后装的那一个会绑定失败, 需要到 `chrome://extensions/shortcuts` (或 `edge://extensions/shortcuts`) 手动改一组。
+* 两个包的设置互相独立、互不同步; 扩展列表里会显示两个同名相近的条目, 卸载时注意别认错。
+
 ## Installation (Chrome / Edge) / 安装
 
-1. Download or clone this repository.
-   下载或克隆本仓库。
+1. 从 [Releases](https://github.com/vikingcabin/markdownload-mv3-community/releases) 下载对应语言的 zip: 中文界面选 `markdownload_-_markdown_web_clipper-3.5.0-zh_CN.zip`, 英文界面选 `markdownload_-_markdown_web_clipper-3.5.0-en.zip`。
+   Download the zip for the language you want from [Releases](https://github.com/vikingcabin/markdownload-mv3-community/releases).
 
-2. Open `chrome://extensions` and enable Developer Mode.
-   打开 `chrome://extensions`，启用「开发者模式」。
+2. 解压到一个**固定目录**, 例如 `~/Extensions/markdownload-3.5.0-zh_CN/`。解压后应得到同名目录 `markdownload_-_markdown_web_clipper-3.5.0-zh_CN/`, `manifest.json` 就在这个目录里。
+   Unzip it into a **fixed** location; the unzipped folder contains `manifest.json` at its root.
 
-3. Click **Load unpacked** and select the folder `markdownload_-_markdown_web_clipper-3.4.0`.
-   点击「加载已解压的扩展程序」，选择 `markdownload_-_markdown_web_clipper-3.4.0` 目录。
+   > **不要移动或改名这个目录**。未打包扩展的扩展 ID 由装载目录的绝对路径派生, 路径一变扩展 ID 就会变, 已保存的设置、右键菜单开关与快捷键绑定都会丢失。
+   > Do not move or rename that folder: the ID of an unpacked extension is derived from its absolute path, so moving it changes the extension ID and loses your saved settings and shortcuts.
 
-4. Pin the extension and use the toolbar icon to clip pages.
-   在浏览器工具栏中固定扩展图标, 之后即可点击进行网页剪藏。
+3. 打开 `chrome://extensions` (Edge 为 `edge://extensions`), 打开右上角的「开发者模式」。
+   Open `chrome://extensions` (or `edge://extensions`) and enable **Developer mode**.
+
+4. 点击 **加载已解压的扩展程序** / **Load unpacked**, 选择上一步解压出来的 `markdownload_-_markdown_web_clipper-3.5.0-zh_CN`(或 `-en`) 目录。
+   Click **Load unpacked** and select the unzipped folder.
+
+5. 在浏览器工具栏中固定扩展图标, 之后即可点击进行网页剪藏。
+   Pin the extension icon, then clip pages from the toolbar.
 
 > Microsoft Edge 安装方式与 Chrome 基本一致, 只需在 Edge 地址栏输入 `edge://extensions` 即可。
 
@@ -139,14 +162,39 @@ Both zips are generated from the same source tree by `build_packages.py` in the 
 
 ## Building (optional) / 构建 (可选)
 
-如果你希望自行打包或进行二次开发, 可以使用下列命令:
+### 打包两个安装包 (推荐)
+
+仓库根目录的 `build_packages.py` 负责从同一源码树生成两个固定语言安装包, 纯 python3 标准库, Windows / macOS / Linux 均可直接运行 (无需 bat 启动器, 也无第三方依赖):
+
+```bash
+python3 build_packages.py           # 重建两个 zip
+python3 build_packages.py --clean   # 只清理中间构建树与 dist 下的旧包, 不构建
+```
+
+* 产物落在仓库根目录的 `dist/` 下: `markdownload_-_markdown_web_clipper-3.5.0-zh_CN.zip` 与 `markdownload_-_markdown_web_clipper-3.5.0-en.zip`, 每个 zip 的顶层目录名与 zip 同名, 解压后可直接「加载已解压的扩展程序」。
+* `dist/` 已在 `.gitignore` 中, **安装包不进仓库**。
+* 脚本**幂等**: 每次重建都会清掉旧的中间构建树, zip 内文件按固定顺序与固定时间戳写入, 同一份源码重复构建得到相同的 sha256。
+* 两个包各自只保留一个 `_locales/<lang>/` 目录, 并把 `default_locale`、`name`、`version_name` 改写为该语言对应的值; 打包时排除 `node_modules`、`.DS_Store`、`*.log`。
+* 源码目录名仍是 `markdownload_-_markdown_web_clipper-3.4.0/`(上游发行包的原名, 保留不动), 产物按 `3.5.0` 命名。
+
+### 改界面文案时的注意事项
+
+界面文案统一维护在 `markdownload_-_markdown_web_clipper-3.4.0/_locales/en/messages.json` 与 `_locales/zh_CN/messages.json`:
+
+* 新增或删除 key 时, **两侧 `messages.json` 必须同时补齐**, 两个文件的 key 集合必须完全相等。`en` 是源语言, 缺 key 会导致界面出现空白文案。
+* 含 `{}` 的占位符 (例如 `{title}`、`{pageTitle}`、`{date:FORMAT}`、`{keywords:SEPARATOR}`) 在两侧必须**一字不差**, 花括号里的内容不允许翻译或改动。
+* 改完文案重跑 `python3 build_packages.py`, 两个包会同时更新; 只改一侧会得到一个语言正常、另一个语言有空洞的包。
+
+### 旧构建方式 (web-ext)
+
+如果你只想用上游原有的 `web-ext` 流程打一个单语言包:
 
 ```bash
 npm install
 npm run build   # uses web-ext build (Firefox tooling but works for packaging)
 ```
 
-构建流程基于 `web-ext` 工具, 方便打包测试與发布, 即便主要目标是 Chromium 浏览器也可以正常工作。
+当前工作区不含第三方依赖, 执行前需先在 `markdownload_-_markdown_web_clipper-3.4.0/` 下 `npm install`。该流程基于 `web-ext`, 便于打包测试, 主要目标是 Chromium 浏览器时也可正常工作。
 
 ## Known issues / 已知问题
 
