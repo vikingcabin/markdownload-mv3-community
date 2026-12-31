@@ -36,8 +36,56 @@ Original project: [MarkDownload - Markdown Web Clipper](https://github.com/death
 * Please retain existing copyright and license notices when redistributing.
   重新分发时请保留原有版权與许可声明。
 
-* License: same as the upstream project (MIT).
-  许可协议: 与上游项目一致 (MIT)。
+* MV3 port: Hugh-Afterlight/markdownload-mv3-community.
+  MV3 移植: Hugh-Afterlight/markdownload-mv3-community。
+
+* The Manifest V3 porting work in this repository is not original to this repository, and it carries no endorsement from the upstream author.
+  本仓库中的 MV3 移植工作并非本仓库原创, 也不代表上游作者的认可或背书。
+
+* License: Apache License 2.0, the same as the upstream project. The full license text is bundled with this repository as `LICENSE` (a copy is also placed inside `markdownload_-_markdown_web_clipper-3.4.0/`).
+  许可协议: Apache License 2.0, 与上游项目一致。许可证全文已随本仓库提供 (根目录 `LICENSE`, 扩展源码目录内另存一份)。
+
+## 仓库现状与来源
+
+**本仓库是什么**: 上游 deathau/markdownload v3.4.0 官方发行包(发布构建)的解包内容, 加上 Manifest V3 兼容补丁。非官方发布, 未在任何浏览器应用商店上架, 需以「加载已解压的扩展程序」方式手动安装。
+
+**来源链**:
+
+1. [deathau/markdownload](https://github.com/deathau/markdownload) - 原项目 MarkDownload - Markdown Web Clipper, Apache-2.0 许可, 现由 Gordon Pedersen 维护, 最初由 Enrico Kaack 发起。
+2. Hugh-Afterlight/markdownload-mv3-community - 在上述 3.4.0 发行包基础上完成 Manifest V3 移植。
+3. 本仓库 - 在 3.4.0 + MV3 移植的基础上继续维护, 并修复了下列运行时缺陷。
+
+**本仓库修复的 3 处 MV3 运行时缺陷**:
+
+* 图片下载: MV3 service worker 中不存在 `XMLHttpRequest`, 改用 `fetch` 取回 blob, 并用 `FileReader` 生成 data URL 作为图片键, 取代 `URL.createObjectURL`。
+* MathJax 页面剪藏: `URL.createObjectURL` 在 service worker 中不可用, 数学公式元素 id 改用 `crypto.randomUUID()` 生成 (取值与原 blob URL 末 36 位等价)。
+* 长文档落盘: markdown 的 data URL 由展开式 `btoa(String.fromCharCode(...data))` 改为按 `0x8000` 字节分块编码, 避免大文件时展开超大数组导致调用栈溢出 (RangeError)。
+
+**版本**: `3.4.1`, `version_name` 为 `3.4.1-community`。补丁级版本号表示 "在 3.4.0 基础上修复缺陷", 后缀仅用于区分社区版本。
+
+**仓库历史说明**: 2026-12-31 本仓库把 `node_modules`(12,326 个文件, 约 107MB)与 `.DS_Store` 从**全部历史**中移除, 并因此重写了提交历史。由此带来的后果:
+
+* 本仓库此前的 commit hash 已全部失效, 与 fork 时的上游 fork 历史不再逐一对应。
+* 当前工作区**不含第三方依赖**, 若需要执行 `npm run build`, 请先自行在 `markdownload_-_markdown_web_clipper-3.4.0/` 目录下 `npm install`。
+* 依赖版本由 `package.json` 与 `package-lock.json` 固定, 重新安装即可还原构建环境。
+
+## 本仓库对上游文件的修改
+
+上游 MarkDownload 3.4.0 官方发行包中, 下列文件在本仓库中被修改, 其余文件未做改动。完整的改动说明另见 `NOTICE` 文件。
+
+* `background/background.js`: MV3 service worker 兼容改动, 含图片下载改用 `fetch`、数学公式元素 id 改用 `crypto.randomUUID()`、markdown 的 data URL 改用分块 base64 编码。
+* `background/turndown.js`: MV3 / Worker 环境兼容改动。
+* `popup/popup.js`: MV3 兼容改动 (脚本注入方式)。
+* `contentScript/pageContext.js`: MV3 兼容改动。
+* `manifest.json`: 改为 `manifest_version: 3` 与 service worker 后台, 以及本社区版本的名称与版本号。
+* `package.json`: 构建依赖调整。
+
+本仓库新增的文件:
+
+* `background/service-worker.js`: MV3 service worker 入口。
+* `background/linkedom-bundle.js`、`background/linkedom.js`: 用于在 Worker 中解析 DOM 的 linkedom 构建。
+* `background/dom-parser.js`: Worker 侧 `DOMParser` 兼容层。
+* `background/xmldom.min.js`: 精简 XML DOM 兜底实现。
 
 ## Installation (Chrome / Edge) / 安装
 

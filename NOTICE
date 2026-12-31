@@ -1,0 +1,70 @@
+MarkDownload - Markdown Web Clipper
+Copyright 2019 Enrico Kaack
+Copyright Gordon Pedersen
+
+This product is based on the original project:
+
+    MarkDownload - Markdown Web Clipper
+    https://github.com/deathau/markdownload
+    Author: Gordon Pedersen
+    License: Apache License, Version 2.0
+
+The full text of the Apache License 2.0 is provided in the LICENSE file at the
+root of this repository and next to the extension sources (see
+markdownload_-_markdown_web_clipper-3.4.0/LICENSE). All original copyrights and
+trademarks remain with their respective owners.
+
+-------------------------------------------------------------------------------
+About this repository / 关于本仓库
+-------------------------------------------------------------------------------
+
+This repository is an unofficial community build that provides Manifest V3
+compatibility changes on top of the official MarkDownload 3.4.0 release package
+(the unpacked contents of the published build). It is not an official release of
+the upstream project and adds no new features beyond what is described below.
+
+本仓库是在 MarkDownload 3.4.0 官方发行包（发布构建的解包内容）基础上提供
+Manifest V3 兼容性修改的非官方社区版本，并非上游的官方发布版本，除下述内容外
+不新增功能。
+
+MV3 port: Hugh-Afterlight/markdownload-mv3-community
+
+The Manifest V3 port contained in this repository comes from the project
+Hugh-Afterlight/markdownload-mv3-community (this repository), and that MV3
+porting work is not original to the upstream project. No affiliation with or
+endorsement by the upstream author is implied.
+
+本仓库中的 Manifest V3 移植工作来自 Hugh-Afterlight/markdownload-mv3-community
+（即本仓库），该 MV3 移植工作并非上游项目原创，亦不代表上游作者的认可或背书。
+
+-------------------------------------------------------------------------------
+Modifications to the upstream files / 对上游文件的修改
+-------------------------------------------------------------------------------
+
+This NOTICE file is provided in accordance with Section 4 of the Apache License
+2.0: the modified files are listed below so that recipients can identify the
+changes made relative to the upstream MarkDownload 3.4.0 package.
+
+Files modified relative to upstream:
+
+    background/background.js     - MV3 service worker compatibility changes,
+                                   including fetch-based image download,
+                                   crypto.randomUUID() for math element ids and
+                                   chunked base64 encoding for data URLs
+    background/turndown.js       - MV3 / worker environment compatibility changes
+    popup/popup.js               - MV3 compatibility changes (script injection)
+    contentScript/pageContext.js - MV3 compatibility changes
+    manifest.json                - manifest_version 3 with service worker
+                                   background, plus name/version of this
+                                   community build
+    package.json                 - build dependency changes
+
+Files added by this repository:
+
+    background/service-worker.js  - MV3 service worker entry point
+    background/linkedom-bundle.js - bundled linkedom for DOM parsing in workers
+    background/dom-parser.js      - worker-side DOMParser shim
+    background/linkedom.js        - linkedom build used by the shim
+    background/xmldom.min.js      - minimal XML DOM fallback
+
+The upstream files that are not listed above are redistributed unmodified.

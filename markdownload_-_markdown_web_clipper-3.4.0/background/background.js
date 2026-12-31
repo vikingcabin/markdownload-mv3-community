@@ -387,64 +387,66 @@ function generateValidFileName(title, disallowedChars = null) {
 
 async function preDownloadImages(imageList, markdown) {
   const options = await getOptions();
-  let newImageList = {};
+  const newImageList = {};
   // originally, I was downloading the markdown file first, then all the images
   // however, in some cases we need to download images *first* so we can get the
   // proper file extension to put into the markdown.
   // so... here we are waiting for all the downloads and replacements to complete
-  await Promise.all(Object.entries(imageList).map(([src, filename]) => new Promise((resolve, reject) => {
-        // we're doing an xhr so we can get it as a blob and determine filetype
-        // before the final save
-        const xhr = new XMLHttpRequest();
-        xhr.open('GET', src);
-        xhr.responseType = "blob";
-        xhr.onload = async function () {
-          // here's the returned blob
-          const blob = xhr.response;
+  await Promise.all(Object.entries(imageList).map(async ([src, filename]) => {
+    // MV3 service worker 里没有 XHR 接口，改用 fetch 取 blob 并判断文件类型
+    let blob;
+    try {
+      const resp = await fetch(src);
+      if (!resp.ok) {
+        throw new Error('HTTP ' + resp.status + ' ' + resp.statusText);
+      }
+      blob = await resp.blob();
+    }
+    catch (err) {
+      throw new Error('A network error occurred attempting to download ' + src + ': ' + (err && err.message ? err.message : err));
+    }
 
-          if (options.imageStyle == 'base64') {
-            var reader = new FileReader();
-            reader.onloadend = function () {
-              markdown = markdown.replaceAll(src, reader.result)
-              resolve()
-            }
-            reader.readAsDataURL(blob);
-          }
-          else {
+    if (options.imageStyle == 'base64') {
+      const dataUrl = await blobToDataUrl(blob, src);
+      markdown = markdown.replaceAll(src, dataUrl);
+      return;
+    }
 
-            let newFilename = filename;
-            if (newFilename.endsWith('.idunno')) {
-              // replace any unknown extension with a lookup based on mime type
-              newFilename = filename.replace('.idunno', '.' + mimedb[blob.type]);
+    let newFilename = filename;
+    if (newFilename.endsWith('.idunno')) {
+      // replace any unknown extension with a lookup based on mime type
+      newFilename = filename.replace('.idunno', '.' + mimedb[blob.type]);
 
-              // and replace any instances of this in the markdown
-              // remember to url encode for replacement if it's not an obsidian link
-              if (!options.imageStyle.startsWith("obsidian")) {
-                markdown = markdown.replaceAll(filename.split('/').map(s => encodeURI(s)).join('/'), newFilename.split('/').map(s => encodeURI(s)).join('/'))
-              }
-              else {
-                markdown = markdown.replaceAll(filename, newFilename)
-              }
-            }
+      // and replace any instances of this in the markdown
+      // remember to url encode for replacement if it's not an obsidian link
+      if (!options.imageStyle.startsWith("obsidian")) {
+        markdown = markdown.replaceAll(filename.split('/').map(s => encodeURI(s)).join('/'), newFilename.split('/').map(s => encodeURI(s)).join('/'))
+      }
+      else {
+        markdown = markdown.replaceAll(filename, newFilename)
+      }
+    }
 
-            // create an object url for the blob (no point fetching it twice)
-            const blobUrl = URL.createObjectURL(blob);
-
-            // add this blob into the new image list
-            newImageList[blobUrl] = newFilename;
-
-            // resolve this promise now
-            // (the file might not be saved yet, but the blob is and replacements are complete)
-            resolve();
-          }
-        };
-        xhr.onerror = function () {
-          reject('A network error occurred attempting to download ' + src);
-        };
-        xhr.send();
-  })));
+    // service worker 中无法创建 object URL，改用 data URL 作为 newImageList 的键
+    const dataUrl = await blobToDataUrl(blob, src);
+    newImageList[dataUrl] = newFilename;
+  }));
 
   return { imageList: newImageList, markdown: markdown };
+}
+
+// 把 blob 读成 data URL（service worker 中无法创建 object URL）
+function blobToDataUrl(blob, src) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onloadend = function () {
+      resolve(reader.result);
+    };
+    reader.onerror = function () {
+      reject(new Error('Failed to read image as data URL: ' + src));
+    };
+    reader.readAsDataURL(blob);
+  });
 }
 
 // function to actually download the markdown file
@@ -459,10 +461,12 @@ async function downloadMarkdown(markdown, title, tabId, imageList = {}, mdClipsF
     // 将 markdown 转换为 base64 编码的 data URL
     const encoder = new TextEncoder();
     const data = encoder.encode(markdown);
-    const base64 = btoa(String.fromCharCode(...data));
-    const url = `data:text/markdown;charset=utf-8;base64,${base64}`;
 
     try {
+
+      // 按 0x8000 字节分块编码，避免 String.fromCharCode(...data) 在大文件时爆栈
+      const base64 = bytesToBase64(data);
+      const url = `data:text/markdown;charset=utf-8;base64,${base64}`;
 
       if(mdClipsFolder && !mdClipsFolder.endsWith('/')) mdClipsFolder += '/';
       // start the download
@@ -529,6 +533,16 @@ async function downloadMarkdown(markdown, title, tabId, imageList = {}, mdClipsF
       console.error("Failed to execute script: " + error);
     };
   }
+}
+
+// 按 0x8000 字节分块做 base64 编码，避免一次展开超大数组导致调用栈溢出
+function bytesToBase64(bytes) {
+  const CHUNK_SIZE = 0x8000;
+  let binary = '';
+  for (let i = 0; i < bytes.length; i += CHUNK_SIZE) {
+    binary += String.fromCharCode.apply(null, bytes.subarray(i, i + CHUNK_SIZE));
+  }
+  return btoa(binary);
 }
 
 function downloadListener(id, url) {
@@ -710,8 +724,9 @@ async function getArticleFromDom(domString) {
   const math = {};
 
   const storeMathInfo = (el, mathInfo) => {
-    let randomId = URL.createObjectURL(new Blob([]));
-    randomId = randomId.substring(randomId.length - 36);
+    // 原实现是从 blob URL 末 36 位取 UUID，service worker 中无法创建 object URL，
+    // 直接改用 crypto.randomUUID()，取值等价
+    const randomId = crypto.randomUUID();
     el.id = randomId;
     math[randomId] = mathInfo;
   };
