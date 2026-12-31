@@ -1,0 +1,380 @@
+{
+  "extName": {
+    "message": "MarkDownload 网页剪藏（社区 MV3 中文版）"
+  },
+  "extDesc": {
+    "message": "本扩展类似网页剪藏工具，但会把文章下载为 Markdown 格式。"
+  },
+  "popupDownloadImages": {
+    "message": "下载图片"
+  },
+  "popupOpenOptions": {
+    "message": "打开设置"
+  },
+  "popupSelectedText": {
+    "message": "选中文本"
+  },
+  "popupEntireDocument": {
+    "message": "整篇文档"
+  },
+  "popupIncludeTemplate": {
+    "message": "包含前置/后置信息模板"
+  },
+  "popupDownload": {
+    "message": "下载"
+  },
+  "popupDownloadSelected": {
+    "message": "下载选中内容"
+  },
+  "popupErrorClipping": {
+    "message": "剪藏页面时出错"
+  },
+  "menuDownloadTabAsMarkdown": {
+    "message": "将标签页下载为 Markdown"
+  },
+  "menuDownloadAllTabsAsMarkdown": {
+    "message": "将所有标签页下载为 Markdown"
+  },
+  "menuCopyTabUrlAsMarkdownLink": {
+    "message": "复制标签页网址为 Markdown 链接"
+  },
+  "menuCopyAllTabUrlsAsMarkdownLinkList": {
+    "message": "复制所有标签页网址为 Markdown 链接列表"
+  },
+  "menuCopySelectedTabUrlsAsMarkdownLinkList": {
+    "message": "复制选中标签页网址为 Markdown 链接列表"
+  },
+  "menuIncludeTemplate": {
+    "message": "包含前置/后置信息模板"
+  },
+  "menuDownloadImages": {
+    "message": "下载图片"
+  },
+  "menuDownloadSelectionAsMarkdown": {
+    "message": "将选中内容下载为 Markdown"
+  },
+  "menuCopySelectionAsMarkdown": {
+    "message": "复制选中内容为 Markdown"
+  },
+  "menuCopyLinkAsMarkdown": {
+    "message": "复制链接为 Markdown"
+  },
+  "menuCopyImageAsMarkdown": {
+    "message": "复制图片为 Markdown"
+  },
+  "menuCopyTabAsMarkdown": {
+    "message": "复制标签页为 Markdown"
+  },
+  "menuSendSelectionToObsidian": {
+    "message": "将选中文本发送到 Obsidian"
+  },
+  "menuSendTabToObsidian": {
+    "message": "将标签页发送到 Obsidian"
+  },
+  "optCustomText": {
+    "message": "自定义文本 ℹ️"
+  },
+  "optOtherOptions": {
+    "message": "其他设置"
+  },
+  "optMarkdownConversionOptions": {
+    "message": "Markdown 转换设置"
+  },
+  "optImportExport": {
+    "message": "导入 / 导出"
+  },
+  "optTitleTemplate": {
+    "message": "标题模板"
+  },
+  "optFrontmatterTemplate": {
+    "message": "前置信息模板"
+  },
+  "optBackmatterTemplate": {
+    "message": "后置信息模板"
+  },
+  "optObsidianIntegration": {
+    "message": "Obsidian 集成"
+  },
+  "optDownloadMode": {
+    "message": "下载方式"
+  },
+  "optHeadingStyle": {
+    "message": "标题风格"
+  },
+  "optHrStyle": {
+    "message": "分隔线风格"
+  },
+  "optBulletListMarker": {
+    "message": "无序列表符号"
+  },
+  "optCodeBlockStyle": {
+    "message": "代码块风格"
+  },
+  "optCodeBlockFence": {
+    "message": "代码块围栏"
+  },
+  "optEmDelimiter": {
+    "message": "强调（斜体）符号"
+  },
+  "optStrongDelimiter": {
+    "message": "加粗符号"
+  },
+  "optLinkStyle": {
+    "message": "链接风格"
+  },
+  "optLinkReferenceStyle": {
+    "message": "链接引用风格"
+  },
+  "optImageStyle": {
+    "message": "图片风格"
+  },
+  "optImageRefStyle": {
+    "message": "图片引用风格"
+  },
+  "optTitleLabel": {
+    "message": "标题/文件名模板"
+  },
+  "optMdClipsFolderPre": {
+    "message": "保存在"
+  },
+  "optMdClipsFolderPost": {
+    "message": "下的 MarkDownload 剪藏文件："
+  },
+  "optDisallowedCharsLabel": {
+    "message": "不允许的字符（从标题/文件名中剔除 —— 除 <code>/</code>, <code>?</code>, <code>&lt;</code>, <code>&gt;</code>, <code>\\</code>, <code>:</code>, <code>*</code>, <code>|</code>, <code>\"</code> 之外）"
+  },
+  "optFrontmatterLabel": {
+    "message": "在此输入应出现在输出文件顶部的内容。"
+  },
+  "optBackmatterLabel": {
+    "message": "在此输入应出现在输出文件底部的内容。"
+  },
+  "optIncludeTemplateLabel": {
+    "message": "为剪藏内容追加前置/后置信息模板"
+  },
+  "optEnableContextMenus": {
+    "message": "启用右键菜单"
+  },
+  "optEnableObsidianIntegration": {
+    "message": "启用 Obsidian 集成"
+  },
+  "optObsidianVaultName": {
+    "message": "Obsidian 仓库名称："
+  },
+  "optObsidianFolderName": {
+    "message": "Obsidian 文件夹名称："
+  },
+  "optObsidianVaultPlaceholder": {
+    "message": "留空则使用主仓库，请在此指定。"
+  },
+  "optObsidianFolderPlaceholder": {
+    "message": "输入文件夹名称，例如 Clippers"
+  },
+  "optDownloadsApiLabel": {
+    "message": "下载接口（Downloads API，推荐）"
+  },
+  "optContentLinkLabel": {
+    "message": "内容链接"
+  },
+  "optSaveAsLabel": {
+    "message": "始终显示另存为对话框（忽略浏览器设置）"
+  },
+  "optDownloadImagesLabel": {
+    "message": "在保存 Markdown 文件的同时下载图片"
+  },
+  "optImagePrefixLabel": {
+    "message": "图片文件名前缀模板："
+  },
+  "optSetextHeaders": {
+    "message": "Setext 风格标题"
+  },
+  "optAtxHeaders": {
+    "message": "Atx 风格标题"
+  },
+  "optIndented": {
+    "message": "缩进式"
+  },
+  "optFenced": {
+    "message": "围栏式"
+  },
+  "optInlined": {
+    "message": "行内式"
+  },
+  "optReferenced": {
+    "message": "引用式"
+  },
+  "optStripLinks": {
+    "message": "去除链接"
+  },
+  "optFull": {
+    "message": "完整式"
+  },
+  "optCollapsed": {
+    "message": "折叠式"
+  },
+  "optShortcut": {
+    "message": "快捷式"
+  },
+  "optOriginalSource": {
+    "message": "原始地址"
+  },
+  "optStripImages": {
+    "message": "移除图片"
+  },
+  "optPureMarkdown": {
+    "message": "纯 Markdown"
+  },
+  "optBase64Encoded": {
+    "message": "Base64 编码"
+  },
+  "optObsidianEmbed": {
+    "message": "Obsidian 内部嵌入"
+  },
+  "optObsidianEmbedNoFolder": {
+    "message": "Obsidian 内部嵌入（不带文件夹前缀）"
+  },
+  "optRoamSpecific": {
+    "message": "（非标准，Roam 专用。）"
+  },
+  "optEscapeMarkdown": {
+    "message": "转义 Markdown 字符"
+  },
+  "optImportFromBackup": {
+    "message": "从之前的备份导入"
+  },
+  "optExportCurrentOptions": {
+    "message": "导出当前设置"
+  },
+  "optChooseFile": {
+    "message": "选择文件..."
+  },
+  "optExport": {
+    "message": "导出"
+  },
+  "optOptionsSaved": {
+    "message": "设置已保存 💾"
+  },
+  "optDownloadsApiUnavailable": {
+    "message": "此浏览器不支持下载接口（Downloads API）。"
+  },
+  "optHelpLead": {
+    "message": "用于标题, 以及前置信息与后置信息的自定义文本, 可以使用下列文本替换值。\n            请注意, 并非所有网站都会提供全部取值"
+  },
+  "optHelpTitle": {
+    "message": "<code>{title}</code> - 文章标题"
+  },
+  "optHelpPageTitle": {
+    "message": "<code>{pageTitle}</code> - 实际网页的标题"
+  },
+  "optHelpLength": {
+    "message": "<code>{length}</code> - 文章长度（以字符计）"
+  },
+  "optHelpExcerpt": {
+    "message": "<code>{excerpt}</code> - 文章描述, 或内容的一段简短摘要"
+  },
+  "optHelpByline": {
+    "message": "<code>{byline}</code> - 作者元数据"
+  },
+  "optHelpDir": {
+    "message": "<code>{dir}</code> - 内容的方向"
+  },
+  "optHelpDate": {
+    "message": "<code>{date:FORMAT}</code> - 当前的日期与时间。请参考 <a href=\"https://momentjs.com/docs/#/displaying/format/\" target=\"_blank\" rel=\"noopener noreferrer\">格式化说明</a> "
+  },
+  "optHelpKeywords": {
+    "message": "<code>{keywords}</code> - 元关键词（若页面提供）。默认以逗号分隔。"
+  },
+  "optHelpKeywordsSep": {
+    "message": "<code>{keywords:SEPARATOR}</code> - 元关键词（若页面提供）, 以 SEPARATOR 分隔。例如要按空格分隔, 请使用 <code>{keywords: }</code>"
+  },
+  "optHelpMeta": {
+    "message": "只要被剪藏的页面支持, 上文未列出的所有 meta 标签也同样可用。例如可以试试 <code>{og:image}</code> 或其他被广泛支持的 meta 标签"
+  },
+  "optHelpUrlInfo": {
+    "message": "URL 相关信息："
+  },
+  "optHelpBaseUri": {
+    "message": "<code>{baseURI}</code> - 文章的网址"
+  },
+  "optHelpOrigin": {
+    "message": "<code>{origin}</code> - URL 的源（origin）, 即其协议、域名与端口。"
+  },
+  "optHelpHost": {
+    "message": "<code>{host}</code> - 域名（即 <em>主机名</em>）, 若指定了端口, 其后还会跟上 <code>':'</code> 与 URL 的 <em>端口</em>。"
+  },
+  "optHelpHostname": {
+    "message": "<code>{hostname}</code> - URL 的域名。"
+  },
+  "optHelpPort": {
+    "message": "<code>{port}</code> - URL 的端口号。"
+  },
+  "optHelpProtocol": {
+    "message": "<code>{protocol}</code> - URL 的协议方案, 含末尾的 <code>':'</code>。"
+  },
+  "optHelpPathname": {
+    "message": "<code>{pathname}</code> - 以 <code>'/'</code> 开头, 后接 URL 的路径, 不含查询串与片段。"
+  },
+  "optHelpSearch": {
+    "message": "<code>{search}</code> - URL 的参数串; 若带有参数, 该串会包含全部参数, 并以开头的 <code>?</code> 字符起始。"
+  },
+  "optHelpHash": {
+    "message": "<code>{hash}</code> - 以 '#' 开头, 后接 URL 的片段标识符。"
+  },
+  "optHelpParam": {
+    "message": "此外, 除 date 与 keywords 之外, 任何文本变量都可以用下列语法「参数化」："
+  },
+  "optHelpPascal": {
+    "message": "<code>{variable:pascal}</code> - PascalCase（帕斯卡式）：每个单词首字母大写"
+  },
+  "optHelpCamel": {
+    "message": "<code>{variable:camel}</code> - camelCase（小驼峰）：除第一个单词外, 每个单词首字母大写"
+  },
+  "optHelpKebab": {
+    "message": "<code>{variable:kebab}</code> - kebab-case（烤串式）：单词之间用连字符, 全部小写"
+  },
+  "optHelpSnake": {
+    "message": "<code>{variable:snake}</code> - snake_case（蛇形）：单词之间用下划线, 全部小写"
+  },
+  "optHelpObsidian": {
+    "message": "要与 Obsidian 集成, 需要先安装并启用名为 <code>Advanced Obsidian URI</code> 的社区插件。该插件以剪贴板作为创建新文件的内容来源, 从而绕开 URL 的字符长度限制。\n更多信息:  <a href=\"https://vinzent03.github.io/obsidian-advanced-uri/\">Obsidian Advanced URI</a><br/>"
+  },
+  "optHelpDownloadMode": {
+    "message": "下载 Markdown 文件时使用的方式。如果使用下载接口（Downloads API）遇到问题, 可改为「内容链接」（有时会与其他下载类扩展冲突, 导致文件名随机生成等现象）。"
+  },
+  "optNoteContentLink": {
+    "message": "<strong>注意：</strong>「内容链接」模式会禁用部分功能, 例如下载图片, 或在文件名中使用子目录。"
+  },
+  "optNoteDownloadImages": {
+    "message": "<strong>注意：</strong>以下选项仅在启用下载图片时生效。"
+  },
+  "optNoteImageRef": {
+    "message": "<strong>注意：</strong>以下选项仅在图片风格为 Markdown（非 Obsidian 风格）时生效。"
+  },
+  "optHelpEscape": {
+    "message": "默认情况下, HTML 输入中的 Markdown 字符会用反斜杠（<code>\\</code>）转义, 从而保证这些字符不会被当作 Markdown 解释。例如 <code>&lt;h1&gt;1. Hello world&lt;/h1&gt;</code> 的内容需要转义为 <code>1\\. Hello world</code>, 否则它会被解释为列表项而不是标题。<br />关闭该选项即关闭此转义。"
+  },
+  "optPageTitle": {
+    "message": "MarkDownload 设置"
+  },
+  "cmdDownloadTabAsMarkdown": {
+    "message": "将当前标签页保存为 Markdown"
+  },
+  "cmdCopyTabAsMarkdown": {
+    "message": "将当前标签页复制为 Markdown 到剪贴板"
+  },
+  "cmdCopySelectionAsMarkdown": {
+    "message": "将当前选中内容复制为 Markdown 到剪贴板"
+  },
+  "cmdCopyTabAsMarkdownLink": {
+    "message": "将当前标签页的网址复制为 Markdown 链接到剪贴板"
+  },
+  "cmdCopySelectedTabsAsMarkdownLink": {
+    "message": "将选中的标签页网址复制为 Markdown 链接到剪贴板"
+  },
+  "cmdCopySelectionToObsidian": {
+    "message": "将当前选中内容复制为 Markdown 到 Obsidian"
+  },
+  "cmdCopyTabToObsidian": {
+    "message": "将当前标签页复制为 Markdown 到 Obsidian"
+  }
+}

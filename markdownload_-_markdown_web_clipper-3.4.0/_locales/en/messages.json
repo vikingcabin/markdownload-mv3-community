@@ -1,0 +1,380 @@
+{
+  "extName": {
+    "message": "MarkDownload - Markdown Web Clipper (Community MV3)"
+  },
+  "extDesc": {
+    "message": "This extension works like a web clipper, but it downloads articles in markdown format."
+  },
+  "popupDownloadImages": {
+    "message": "Download Images"
+  },
+  "popupOpenOptions": {
+    "message": "open options"
+  },
+  "popupSelectedText": {
+    "message": "Selected Text"
+  },
+  "popupEntireDocument": {
+    "message": "Entire Document"
+  },
+  "popupIncludeTemplate": {
+    "message": "Include front/back template"
+  },
+  "popupDownload": {
+    "message": "Download"
+  },
+  "popupDownloadSelected": {
+    "message": "Download selected"
+  },
+  "popupErrorClipping": {
+    "message": "Error clipping the page"
+  },
+  "menuDownloadTabAsMarkdown": {
+    "message": "Download Tab as Markdown"
+  },
+  "menuDownloadAllTabsAsMarkdown": {
+    "message": "Download All Tabs as Markdown"
+  },
+  "menuCopyTabUrlAsMarkdownLink": {
+    "message": "Copy Tab URL as Markdown Link"
+  },
+  "menuCopyAllTabUrlsAsMarkdownLinkList": {
+    "message": "Copy All Tab URLs as Markdown Link List"
+  },
+  "menuCopySelectedTabUrlsAsMarkdownLinkList": {
+    "message": "Copy Selected Tab URLs as Markdown Link List"
+  },
+  "menuIncludeTemplate": {
+    "message": "Include front/back template"
+  },
+  "menuDownloadImages": {
+    "message": "Download Images"
+  },
+  "menuDownloadSelectionAsMarkdown": {
+    "message": "Download Selection As Markdown"
+  },
+  "menuCopySelectionAsMarkdown": {
+    "message": "Copy Selection As Markdown"
+  },
+  "menuCopyLinkAsMarkdown": {
+    "message": "Copy Link As Markdown"
+  },
+  "menuCopyImageAsMarkdown": {
+    "message": "Copy Image As Markdown"
+  },
+  "menuCopyTabAsMarkdown": {
+    "message": "Copy Tab As Markdown"
+  },
+  "menuSendSelectionToObsidian": {
+    "message": "Send Text selection to Obsidian"
+  },
+  "menuSendTabToObsidian": {
+    "message": "Send Tab to Obsidian"
+  },
+  "optCustomText": {
+    "message": "Custom text ℹ️"
+  },
+  "optOtherOptions": {
+    "message": "Other options"
+  },
+  "optMarkdownConversionOptions": {
+    "message": "Markdown conversion options"
+  },
+  "optImportExport": {
+    "message": "Import / Export"
+  },
+  "optTitleTemplate": {
+    "message": "Title template"
+  },
+  "optFrontmatterTemplate": {
+    "message": "Front-matter template"
+  },
+  "optBackmatterTemplate": {
+    "message": "Back-matter template"
+  },
+  "optObsidianIntegration": {
+    "message": "Obsidian Integration"
+  },
+  "optDownloadMode": {
+    "message": "Download Mode"
+  },
+  "optHeadingStyle": {
+    "message": "Heading Style"
+  },
+  "optHrStyle": {
+    "message": "Horizontal Rule style"
+  },
+  "optBulletListMarker": {
+    "message": "Bullet List Marker"
+  },
+  "optCodeBlockStyle": {
+    "message": "Code Block Style"
+  },
+  "optCodeBlockFence": {
+    "message": "Code Block Fence"
+  },
+  "optEmDelimiter": {
+    "message": "Emphasis (italics) Delimiter"
+  },
+  "optStrongDelimiter": {
+    "message": "Strong (bold) Delimiter"
+  },
+  "optLinkStyle": {
+    "message": "Link Style"
+  },
+  "optLinkReferenceStyle": {
+    "message": "Link Reference Style"
+  },
+  "optImageStyle": {
+    "message": "Image Style"
+  },
+  "optImageRefStyle": {
+    "message": "Image Reference Style"
+  },
+  "optTitleLabel": {
+    "message": "Template for title/filename"
+  },
+  "optMdClipsFolderPre": {
+    "message": "Folder inside"
+  },
+  "optMdClipsFolderPost": {
+    "message": "to store MarkDownload clips:"
+  },
+  "optDisallowedCharsLabel": {
+    "message": "Disallowed Characters (to strip out of title/filename — in addition to <code>/</code>, <code>?</code>, <code>&lt;</code>, <code>&gt;</code>, <code>\\</code>,\n            <code>:</code>, <code>*</code>, <code>|</code>, <code>\"</code>)"
+  },
+  "optFrontmatterLabel": {
+    "message": "Enter the text here that should appear at the top of the output file."
+  },
+  "optBackmatterLabel": {
+    "message": "Enter the text here that should appear at the bottom of the output file."
+  },
+  "optIncludeTemplateLabel": {
+    "message": "Append front/back template to clipped text"
+  },
+  "optEnableContextMenus": {
+    "message": "Enable Context Menus"
+  },
+  "optEnableObsidianIntegration": {
+    "message": "Enable Obsidian Integration"
+  },
+  "optObsidianVaultName": {
+    "message": "Obsidian Vault Name: "
+  },
+  "optObsidianFolderName": {
+    "message": "Obsidian Folder Name: "
+  },
+  "optObsidianVaultPlaceholder": {
+    "message": "If blank, it will use the main Vault. Please specify it."
+  },
+  "optObsidianFolderPlaceholder": {
+    "message": "Enter Folder Name eg. Clippers"
+  },
+  "optDownloadsApiLabel": {
+    "message": "Downloads API (recommended)"
+  },
+  "optContentLinkLabel": {
+    "message": "Content Link"
+  },
+  "optSaveAsLabel": {
+    "message": "Always show Save As dialog (regardless of browser setting)"
+  },
+  "optDownloadImagesLabel": {
+    "message": "Download images alongside markdown files"
+  },
+  "optImagePrefixLabel": {
+    "message": "Image filename prefix template: "
+  },
+  "optSetextHeaders": {
+    "message": "Setext-Style Headers"
+  },
+  "optAtxHeaders": {
+    "message": "Atx-Style Headers"
+  },
+  "optIndented": {
+    "message": "Indented"
+  },
+  "optFenced": {
+    "message": "Fenced"
+  },
+  "optInlined": {
+    "message": "Inlined"
+  },
+  "optReferenced": {
+    "message": "Referenced"
+  },
+  "optStripLinks": {
+    "message": "Strip Links"
+  },
+  "optFull": {
+    "message": "Full"
+  },
+  "optCollapsed": {
+    "message": "Collapsed"
+  },
+  "optShortcut": {
+    "message": "Shortcut"
+  },
+  "optOriginalSource": {
+    "message": "Original Source"
+  },
+  "optStripImages": {
+    "message": "Strip Images"
+  },
+  "optPureMarkdown": {
+    "message": "Pure Markdown"
+  },
+  "optBase64Encoded": {
+    "message": "Base64 encoded"
+  },
+  "optObsidianEmbed": {
+    "message": "Obsidian internal embed"
+  },
+  "optObsidianEmbedNoFolder": {
+    "message": "Obsidian internal embed (no folder prefix)"
+  },
+  "optRoamSpecific": {
+    "message": "(Non-standard. Roam specific.)"
+  },
+  "optEscapeMarkdown": {
+    "message": "Escape Markdown Characters"
+  },
+  "optImportFromBackup": {
+    "message": "Import from a previous backup"
+  },
+  "optExportCurrentOptions": {
+    "message": "Export current options"
+  },
+  "optChooseFile": {
+    "message": "Choose file..."
+  },
+  "optExport": {
+    "message": "Export"
+  },
+  "optOptionsSaved": {
+    "message": "Options Saved 💾"
+  },
+  "optDownloadsApiUnavailable": {
+    "message": "The Downloas API is unavailable in this browser."
+  },
+  "optHelpLead": {
+    "message": "For the title, as well as the front- and back-matter custom text, you can use the following text replacement values.\n            Please note that not all websites will provide all values"
+  },
+  "optHelpTitle": {
+    "message": "<code>{title}</code> - Article Title"
+  },
+  "optHelpPageTitle": {
+    "message": "<code>{pageTitle}</code> - Title of the actual page"
+  },
+  "optHelpLength": {
+    "message": "<code>{length}</code> - Length of the article, in characters"
+  },
+  "optHelpExcerpt": {
+    "message": "<code>{excerpt}</code> - Article description or short excerpt from the content"
+  },
+  "optHelpByline": {
+    "message": "<code>{byline}</code> - Author metadata"
+  },
+  "optHelpDir": {
+    "message": "<code>{dir}</code> - Content direction"
+  },
+  "optHelpDate": {
+    "message": "<code>{date:FORMAT}</code> - The current date and time. Check the <a href=\"https://momentjs.com/docs/#/displaying/format/\" target=\"_blank\" rel=\"noopener noreferrer\">format reference</a> "
+  },
+  "optHelpKeywords": {
+    "message": "<code>{keywords}</code> - Meta keywords (if present). Comma separated by default."
+  },
+  "optHelpKeywordsSep": {
+    "message": "<code>{keywords:SEPARATOR}</code> - Meta keywords (if present) separated by SEPARATOR. For example, to separate by space, use <code>{keywords: }</code>"
+  },
+  "optHelpMeta": {
+    "message": "There is also support for all meta tags not mentioned above, should the page you are clipping support them.\n            For example, try <code>{og:image}</code> or any other widely supported meta tags"
+  },
+  "optHelpUrlInfo": {
+    "message": "URL information:"
+  },
+  "optHelpBaseUri": {
+    "message": "<code>{baseURI}</code> - The url of the article"
+  },
+  "optHelpOrigin": {
+    "message": "<code>{origin}</code> - The origin of the URL, that is its scheme, its domain and its port."
+  },
+  "optHelpHost": {
+    "message": "<code>{host}</code> - The domain (that is the <em>hostname</em>) followed by (if a port was specified) a <code>':'</code> and the <em>port</em> of the URL."
+  },
+  "optHelpHostname": {
+    "message": "<code>{hostname}</code> - The domain of the URL."
+  },
+  "optHelpPort": {
+    "message": "<code>{port}</code> - The port number of the URL."
+  },
+  "optHelpProtocol": {
+    "message": "<code>{protocol}</code> - The protocol scheme of the URL, including the final <code>':'</code>."
+  },
+  "optHelpPathname": {
+    "message": "<code>{pathname}</code> - An initial <code>'/'</code> followed by the path of the URL, not including the query string or fragment."
+  },
+  "optHelpSearch": {
+    "message": "<code>{search}</code> - The URL's parameter string; if any parameters are provided, this string includes all of them, beginning with the leading <code>?</code> character."
+  },
+  "optHelpHash": {
+    "message": "<code>{hash}</code> - A '#' followed by the fragment identifier of the URL."
+  },
+  "optHelpParam": {
+    "message": "Additionally, you can 'parameterize' any of the text variables (other than date and keywords) by using the following syntax:"
+  },
+  "optHelpPascal": {
+    "message": "<code>{variable:pascal}</code> - PascalCase: Every word capital"
+  },
+  "optHelpCamel": {
+    "message": "<code>{variable:camel}</code> - camelCase: every word capital except the first word"
+  },
+  "optHelpKebab": {
+    "message": "<code>{variable:kebab}</code> - kebab-case: hyphens between words, all lowercase"
+  },
+  "optHelpSnake": {
+    "message": "<code>{variable:snake}</code> - snake_case: underscores between words, all lowercase"
+  },
+  "optHelpObsidian": {
+    "message": "\n                For integration with obsidian, you need to install and enable community plugins named <code>Advanced Obsidian URI</code>. This plugin help us to bypass character limitation in URL. Because it's using clipboard as the source for creating new file.\nMore information:  <a href=\"https://vinzent03.github.io/obsidian-advanced-uri/\">Obsidian Advanced URI</a><br/>\n            "
+  },
+  "optHelpDownloadMode": {
+    "message": "\n                Method to use for downloading Markdown files. Set to \"Content Link\" if you're having trouble with the Downloads API\n                (Sometimes conflicts can occur with other download extensions, leading to randomly generated filenames and other symptoms). <br/>\n            "
+  },
+  "optNoteContentLink": {
+    "message": "<strong>Note:</strong> \"Content Link\" mode disables some functionality such as downloading images or using subfolders in the filename."
+  },
+  "optNoteDownloadImages": {
+    "message": "<strong>Note:</strong> The following only apply if Download Images is on."
+  },
+  "optNoteImageRef": {
+    "message": "<strong>Note:</strong> The following only apply if Image Style is markdown (not Obsidian-styled)."
+  },
+  "optHelpEscape": {
+    "message": "\n                By default, backslashes (<code>\\</code>) are used to escape \n                Markdown characters in the HTML input. This ensures that these\n                characters are not interpreted as Markdown. For example, the\n                contents of <code>&lt;h1&gt;1. Hello world&lt;/h1&gt;</code>\n                needs to be escaped to <code>1\\. Hello world</code>, otherwise\n                it will be interpreted as a list item rather than a heading.\n                <br />Disabling this option disables this escaping.\n            "
+  },
+  "optPageTitle": {
+    "message": "MarkDownload Options"
+  },
+  "cmdDownloadTabAsMarkdown": {
+    "message": "Save current tab as Markdown"
+  },
+  "cmdCopyTabAsMarkdown": {
+    "message": "Copy current tab as Markdown to the clipboard"
+  },
+  "cmdCopySelectionAsMarkdown": {
+    "message": "Copy current selection as Markdown to the clipboard"
+  },
+  "cmdCopyTabAsMarkdownLink": {
+    "message": "Copy current tab URL as Markdown link to the clipboard"
+  },
+  "cmdCopySelectedTabsAsMarkdownLink": {
+    "message": "Copy selected tabs URL as Markdown link to the clipboard"
+  },
+  "cmdCopySelectionToObsidian": {
+    "message": "Copy current selection as Markdown to Obsidian"
+  },
+  "cmdCopyTabToObsidian": {
+    "message": "Copy current tab as Markdown to Obsidian"
+  }
+}

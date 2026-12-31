@@ -45,6 +45,7 @@ importScripts(
   "/background/turndown.js",
   "/background/turndown-plugin-gfm.js",
   "/background/Readability.js",
+  "/shared/i18n.js",
   "/shared/context-menus.js",
   "/shared/default-options.js",
   "/background/background.js"

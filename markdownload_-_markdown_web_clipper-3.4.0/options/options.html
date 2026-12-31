@@ -3,139 +3,136 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>MarkDownload Options</title>
+    <title data-i18n="optPageTitle">MarkDownload Options</title>
     <link rel="stylesheet" type="text/css" href="options.css" media="screen">
 </head>
 
 <body>
     <details>
         <summary>
-            <h2>Custom text ℹ️</h2>
+            <h2 data-i18n="optCustomText">Custom text ℹ️</h2>
         </summary>
-        <small class="instructions">For the title, as well as the front- and back-matter custom text, you can use the following text replacement values.
-            Please note that not all websites will provide all values
+        <small class="instructions"><span data-i18n-html="optHelpLead">For the title, as well as the front- and back-matter custom text, you can use the following text replacement values.
+            Please note that not all websites will provide all values</span>
             <ul>
-                <li><code>{title}</code> - Article Title</li>
-                <li><code>{pageTitle}</code> - Title of the actual page</li>
-                <li><code>{length}</code> - Length of the article, in characters</li>
-                <li><code>{excerpt}</code> - Article description or short excerpt from the content</li>
-                <li><code>{byline}</code> - Author metadata</li>
-                <li><code>{dir}</code> - Content direction</li>
-                <li><code>{date:FORMAT}</code> - The current date and time. Check the <a href="https://momentjs.com/docs/#/displaying/format/" target="_blank" rel="noopener noreferrer">format reference</a> </li>
-                <li><code>{keywords}</code> - Meta keywords (if present). Comma separated by default.</li>
-                <li><code>{keywords:SEPARATOR}</code> - Meta keywords (if present) separated by SEPARATOR. For example, to separate by space, use <code>{keywords: }</code></li>
+                <li data-i18n-html="optHelpTitle"><code>{title}</code> - Article Title</li>
+                <li data-i18n-html="optHelpPageTitle"><code>{pageTitle}</code> - Title of the actual page</li>
+                <li data-i18n-html="optHelpLength"><code>{length}</code> - Length of the article, in characters</li>
+                <li data-i18n-html="optHelpExcerpt"><code>{excerpt}</code> - Article description or short excerpt from the content</li>
+                <li data-i18n-html="optHelpByline"><code>{byline}</code> - Author metadata</li>
+                <li data-i18n-html="optHelpDir"><code>{dir}</code> - Content direction</li>
+                <li data-i18n-html="optHelpDate"><code>{date:FORMAT}</code> - The current date and time. Check the <a href="https://momentjs.com/docs/#/displaying/format/" target="_blank" rel="noopener noreferrer">format reference</a> </li>
+                <li data-i18n-html="optHelpKeywords"><code>{keywords}</code> - Meta keywords (if present). Comma separated by default.</li>
+                <li data-i18n-html="optHelpKeywordsSep"><code>{keywords:SEPARATOR}</code> - Meta keywords (if present) separated by SEPARATOR. For example, to separate by space, use <code>{keywords: }</code></li>
             </ul>
-            There is also support for all meta tags not mentioned above, should the page you are clipping support them.
-            For example, try <code>{og:image}</code> or any other widely supported meta tags
-            <p>
-                URL information:
+            <span data-i18n-html="optHelpMeta">There is also support for all meta tags not mentioned above, should the page you are clipping support them.
+            For example, try <code>{og:image}</code> or any other widely supported meta tags</span>
+            <p><span data-i18n-html="optHelpUrlInfo">URL information:</span>
                 <ul>
-                    <li><code>{baseURI}</code> - The url of the article</li>
-                    <li><code>{origin}</code> - The origin of the URL, that is its scheme, its domain and its port.</li>
-                    <li><code>{host}</code> - The domain (that is the <em>hostname</em>) followed by (if a port was specified) a <code>':'</code> and the <em>port</em> of the URL.</li>
-                    <li><code>{hostname}</code> - The domain of the URL.</li>
-                    <li><code>{port}</code> - The port number of the URL.</li>
-                    <li><code>{protocol}</code> - The protocol scheme of the URL, including the final <code>':'</code>.</li>
-                    <li><code>{pathname}</code> - An initial <code>'/'</code> followed by the path of the URL, not including the query string or fragment.</li>
-                    <li><code>{search}</code> - The URL's parameter string; if any parameters are provided, this string includes all of them, beginning with the leading <code>?</code> character.</li>
-                    <li><code>{hash}</code> - A '#' followed by the fragment identifier of the URL.</li>
+                    <li data-i18n-html="optHelpBaseUri"><code>{baseURI}</code> - The url of the article</li>
+                    <li data-i18n-html="optHelpOrigin"><code>{origin}</code> - The origin of the URL, that is its scheme, its domain and its port.</li>
+                    <li data-i18n-html="optHelpHost"><code>{host}</code> - The domain (that is the <em>hostname</em>) followed by (if a port was specified) a <code>':'</code> and the <em>port</em> of the URL.</li>
+                    <li data-i18n-html="optHelpHostname"><code>{hostname}</code> - The domain of the URL.</li>
+                    <li data-i18n-html="optHelpPort"><code>{port}</code> - The port number of the URL.</li>
+                    <li data-i18n-html="optHelpProtocol"><code>{protocol}</code> - The protocol scheme of the URL, including the final <code>':'</code>.</li>
+                    <li data-i18n-html="optHelpPathname"><code>{pathname}</code> - An initial <code>'/'</code> followed by the path of the URL, not including the query string or fragment.</li>
+                    <li data-i18n-html="optHelpSearch"><code>{search}</code> - The URL's parameter string; if any parameters are provided, this string includes all of them, beginning with the leading <code>?</code> character.</li>
+                    <li data-i18n-html="optHelpHash"><code>{hash}</code> - A '#' followed by the fragment identifier of the URL.</li>
                 </ul>
             </p>
-            <p>
-                Additionally, you can 'parameterize' any of the text variables (other than date and keywords) by using the following syntax:
+            <p><span data-i18n-html="optHelpParam">Additionally, you can 'parameterize' any of the text variables (other than date and keywords) by using the following syntax:</span>
                 <ul>
-                    <li><code>{variable:pascal}</code> - PascalCase: Every word capital</li>
-                    <li><code>{variable:camel}</code> - camelCase: every word capital except the first word</li>
-                    <li><code>{variable:kebab}</code> - kebab-case: hyphens between words, all lowercase</li>
-                    <li><code>{variable:snake}</code> - snake_case: underscores between words, all lowercase</li>
+                    <li data-i18n-html="optHelpPascal"><code>{variable:pascal}</code> - PascalCase: Every word capital</li>
+                    <li data-i18n-html="optHelpCamel"><code>{variable:camel}</code> - camelCase: every word capital except the first word</li>
+                    <li data-i18n-html="optHelpKebab"><code>{variable:kebab}</code> - kebab-case: hyphens between words, all lowercase</li>
+                    <li data-i18n-html="optHelpSnake"><code>{variable:snake}</code> - snake_case: underscores between words, all lowercase</li>
                 </ul>
             </p>
         </small>
     </details>
 
-    <h3>Title template</h3>
+    <h3 data-i18n="optTitleTemplate">Title template</h3>
     <div class="textbox-container">
-        <label for="title">Template for title/filename</label>
+        <label for="title" data-i18n="optTitleLabel">Template for title/filename</label>
         <input type="text" id="title" name="title" role="textbox" />
     </div>
 
     <br />
 
     <div class="textbox-container" id="mdClipsFolder">
-        <label for="mdClipsFolder">Folder inside <code>Downloads/</code> to store MarkDownload clips:</label>
+        <label for="mdClipsFolder"><span data-i18n="optMdClipsFolderPre">Folder inside</span> <code>Downloads/</code> <span data-i18n="optMdClipsFolderPost">to store MarkDownload clips:</span></label>
         <input type="text" name="mdClipsFolder" role="textbox" />
     </div>
 
     <br />
 
     <div class="textbox-container">
-        <label for="disallowedChars">Disallowed Characters (to strip out of title/filename —
-            in addition to <code>/</code>, <code>?</code>, <code>&lt;</code>, <code>&gt;</code>, <code>\</code>,
+        <label for="disallowedChars" data-i18n-html="optDisallowedCharsLabel">Disallowed Characters (to strip out of title/filename — in addition to <code>/</code>, <code>?</code>, <code>&lt;</code>, <code>&gt;</code>, <code>\</code>,
             <code>:</code>, <code>*</code>, <code>|</code>, <code>"</code>)</label>
         <input type="text" id="disallowedChars" name="disallowedChars" role="textbox" />
     </div>
     
-    <h3>Front-matter template</h3>
+    <h3 data-i18n="optFrontmatterTemplate">Front-matter template</h3>
     <div class="textbox-container">
-        <label for="frontmatter">Enter the text here that should appear at the top of the output file.</label> <br />
+        <label for="frontmatter" data-i18n="optFrontmatterLabel">Enter the text here that should appear at the top of the output file.</label> <br />
         <div class="input-sizer"><textarea name="frontmatter" id="frontmatter" class="textarea" role="textbox"></textarea></div>
     </div>
 
-    <h3>Back-matter template</h3>
+    <h3 data-i18n="optBackmatterTemplate">Back-matter template</h3>
     <div class="textbox-container">
-        <label for="backmatter">Enter the text here that should appear at the bottom of the output file.</label> <br />
+        <label for="backmatter" data-i18n="optBackmatterLabel">Enter the text here that should appear at the bottom of the output file.</label> <br />
         <div class="input-sizer"><textarea name="backmatter" id="backmatter" class="textarea" role="textbox"></textarea></div>
     </div>
 
     <div class="checkbox-container">
         <input name="includeTemplate" id="includeTemplate" type="checkbox" />
-        <label for="includeTemplate">Append front/back template to clipped text</label>
+        <label for="includeTemplate" data-i18n="optIncludeTemplateLabel">Append front/back template to clipped text</label>
     </div>
 
     <hr>
 
     <div id="otherOptions">
-        <h2>Other options</h2>
+        <h2 data-i18n="optOtherOptions">Other options</h2>
 
         <div class="checkbox-container" id="contextMenus-container">
             <input name="contextMenus" id="contextMenus" type="checkbox" />
-            <label for="contextMenus">Enable Context Menus</label>
+            <label for="contextMenus" data-i18n="optEnableContextMenus">Enable Context Menus</label>
         </div>
 
         <br />
 
         <div class="checkbox-container" id="obsidian-container">
-            <h3>Obsidian Integration</h3>
-            <p>
+            <h3 data-i18n="optObsidianIntegration">Obsidian Integration</h3>
+            <p data-i18n-html="optHelpObsidian">
                 For integration with obsidian, you need to install and enable community plugins named <code>Advanced Obsidian URI</code>. This plugin help us to bypass character limitation in URL. Because it's using clipboard as the source for creating new file.
 More information:  <a href="https://vinzent03.github.io/obsidian-advanced-uri/">Obsidian Advanced URI</a><br/>
             </p>
             <input name="obsidianIntegration" id="obsidianIntegration" type="checkbox" />
-            <label for="obsidianIntegration">Enable Obsidian Integration</label>
+            <label for="obsidianIntegration" data-i18n="optEnableObsidianIntegration">Enable Obsidian Integration</label>
         </div>
 
         <br />
 
         <div class="textbox-container" id="obsidianVault">
-            <label for="obsidianVault">Obsidian Vault Name: </label>
-            <input type="text" name="obsidianVault" role="textbox" placeholder="If blank, it will use the main Vault. Please specify it." />
-            <label for="obsidianFolder">Obsidian Folder Name: </label>
-            <input type="text" name="obsidianFolder" role="textbox" placeholder="Enter Folder Name eg. Clippers"/>
+            <label for="obsidianVault" data-i18n="optObsidianVaultName">Obsidian Vault Name: </label>
+            <input type="text" name="obsidianVault" role="textbox" placeholder="If blank, it will use the main Vault. Please specify it." data-i18n-placeholder="optObsidianVaultPlaceholder" />
+            <label for="obsidianFolder" data-i18n="optObsidianFolderName">Obsidian Folder Name: </label>
+            <input type="text" name="obsidianFolder" role="textbox" placeholder="Enter Folder Name eg. Clippers" data-i18n-placeholder="optObsidianFolderPlaceholder"/>
         </div>
 
         <br />
 
         <div class="radio-container" id="downloadMode">
-            <h3>Download Mode</h3>
-            <p>
+            <h3 data-i18n="optDownloadMode">Download Mode</h3>
+            <p data-i18n-html="optHelpDownloadMode">
                 Method to use for downloading Markdown files. Set to "Content Link" if you're having trouble with the Downloads API
                 (Sometimes conflicts can occur with other download extensions, leading to randomly generated filenames and other symptoms). <br/>
             </p>
-            <p><strong>Note:</strong> "Content Link" mode disables some functionality such as downloading images or using subfolders in the filename.</p>
+            <p data-i18n-html="optNoteContentLink"><strong>Note:</strong> "Content Link" mode disables some functionality such as downloading images or using subfolders in the filename.</p>
             <input type="radio" name="downloadMode" id="downloadsApi" value="downloadsApi" />
-            <label for="downloadsApi">Downloads API (recommended)</label>
+            <label for="downloadsApi" data-i18n="optDownloadsApiLabel">Downloads API (recommended)</label>
             <input type="radio" name="downloadMode" id="contentLink" value="contentLink" />
-            <label for="contentLink">Content Link</label>
+            <label for="contentLink" data-i18n="optContentLinkLabel">Content Link</label>
             <!-- <input type="radio" name="downloadMode" id="obsidianUri" value="obsidianUri" />
             <label for="obsidianUri">Obsidian URI (obsidian://new)</label> -->
         </div>
@@ -158,18 +155,18 @@ More information:  <a href="https://vinzent03.github.io/obsidian-advanced-uri/">
         <div id="downloadModeGroup">
             <div class="checkbox-container" id="saveAs-container">
                 <input name="saveAs" id="saveAs" type="checkbox" />
-                <label for="saveAs">Always show Save As dialog (regardless of browser setting)</label>
+                <label for="saveAs" data-i18n="optSaveAsLabel">Always show Save As dialog (regardless of browser setting)</label>
             </div>
 
             <br />
 
             <div class="checkbox-container" id="downloadImages-container">
                 <input name="downloadImages" id="downloadImages" type="checkbox" />
-                <label for="downloadImages">Download images alongside markdown files</label>
+                <label for="downloadImages" data-i18n="optDownloadImagesLabel">Download images alongside markdown files</label>
             </div>
 
             <div class="textbox-container" id="imagePrefix">
-                <label for="imagePrefix">Image filename prefix template: </label>
+                <label for="imagePrefix" data-i18n="optImagePrefixLabel">Image filename prefix template: </label>
                 <input type="text" name="imagePrefix" role="textbox" />
             </div>
         </div>
@@ -177,23 +174,23 @@ More information:  <a href="https://vinzent03.github.io/obsidian-advanced-uri/">
 
     <hr>
 
-    <h2>Markdown conversion options</h2>
+    <h2 data-i18n="optMarkdownConversionOptions">Markdown conversion options</h2>
 
     <div class="radio-container" id="headingStyle">
-        <h3>Heading Style</h3>
+        <h3 data-i18n="optHeadingStyle">Heading Style</h3>
         <input type="radio" name="headingStyle" id="setext" value="setext" />
-        <label for="setext"><span>Setext-Style Headers</span>
+        <label for="setext"><span data-i18n="optSetextHeaders">Setext-Style Headers</span>
             <pre>All About Dogs
 ==============</pre>
         </label>
         <input type="radio" name="headingStyle" id="atx" value="atx" />
-        <label for="atx"><span>Atx-Style Headers</span>
+        <label for="atx"><span data-i18n="optAtxHeaders">Atx-Style Headers</span>
             <pre># All About Dogs</pre>
         </label>
     </div>
 
     <div class="radio-container" id="hr">
-        <h3>Horizontal Rule style</h3>
+        <h3 data-i18n="optHrStyle">Horizontal Rule style</h3>
         <input type="radio" name="hr" id="***" value="***" />
         <label for="***"><code>***</code></label>
         <input type="radio" name="hr" id="---" value="---" />
@@ -203,7 +200,7 @@ More information:  <a href="https://vinzent03.github.io/obsidian-advanced-uri/">
     </div>
 
     <div class="radio-container" id="bulletListMarker">
-        <h3>Bullet List Marker</h3>
+        <h3 data-i18n="optBulletListMarker">Bullet List Marker</h3>
         <input type="radio" name="bulletListMarker" id="*" value="*" />
         <label for="*"><code>*</code></label>
         <input type="radio" name="bulletListMarker" id="-" value="-" />
@@ -213,15 +210,15 @@ More information:  <a href="https://vinzent03.github.io/obsidian-advanced-uri/">
     </div>
 
     <div class="radio-container" id="codeBlockStyle">
-        <h3>Code Block Style</h3>
+        <h3 data-i18n="optCodeBlockStyle">Code Block Style</h3>
         <input type="radio" name="codeBlockStyle" id="indented" value="indented" />
-        <label for="indented">Indented
+        <label for="indented"><span data-i18n="optIndented">Indented</span>
             <pre>····const helloWorld = () => {
 ········console.log("Hello World");
 ····}</pre>
         </label>
         <input type="radio" name="codeBlockStyle" id="fenced" value="fenced" />
-        <label for="fenced">Fenced
+        <label for="fenced"><span data-i18n="optFenced">Fenced</span>
             <pre>```
 const helloWorld = () => {
 ····console.log("Hello World");
@@ -231,7 +228,7 @@ const helloWorld = () => {
     </div>
 
     <div class="radio-container" id="fence">
-        <h3>Code Block Fence</h3>
+        <h3 data-i18n="optCodeBlockFence">Code Block Fence</h3>
         <input type="radio" name="fence" id="```" value="```" />
         <label for="```"><code>```</code></label>
         <input type="radio" name="fence" id="~~~" value="~~~" />
@@ -239,17 +236,17 @@ const helloWorld = () => {
     </div>
 
     <div class="radio-container" id="emDelimiter">
-        <h3>Emphasis (italics) Delimiter</h3>
+        <h3 data-i18n="optEmDelimiter">Emphasis (italics) Delimiter</h3>
         <input type="radio" name="emDelimiter" id="em_" value="_" />
         <label for="em_"><code>_italics_</code></label>
         <input type="radio" name="emDelimiter" id="em*" value="*" />
         <label for="em*"><code>*italics*</code></label>
         <input type="radio" name="emDelimiter" id="em__" value="__" />
-        <label for="em__"><code>__italics__</code> <strong>(Non-standard. Roam specific.)</strong></label>
+        <label for="em__"><code>__italics__</code> <strong data-i18n="optRoamSpecific">(Non-standard. Roam specific.)</strong></label>
     </div>
 
     <div class="radio-container" id="strongDelimiter">
-        <h3>Strong (bold) Delimiter</h3>
+        <h3 data-i18n="optStrongDelimiter">Strong (bold) Delimiter</h3>
         <input type="radio" name="strongDelimiter" id="**" value="**" />
         <label for="**"><code>**bold**</code></label>
         <input type="radio" name="strongDelimiter" id="__" value="__" />
@@ -257,39 +254,39 @@ const helloWorld = () => {
     </div>
 
     <div class="radio-container" id="linkStyle">
-        <h3>Link Style</h3>
+        <h3 data-i18n="optLinkStyle">Link Style</h3>
         <input type="radio" name="linkStyle" id="inlined" value="inlined" />
-        <label for="inlined">Inlined
+        <label for="inlined"><span data-i18n="optInlined">Inlined</span>
             <pre>[Google](http://google.com)</pre>
         </label>
         <input type="radio" name="linkStyle" id="referenced" value="referenced" />
-        <label for="referenced">Referenced
+        <label for="referenced"><span data-i18n="optReferenced">Referenced</span>
             <pre>[Google]
 
 [Google]: http://google.com</pre>
         </label>
         <input type="radio" name="linkStyle" id="stripLinks" value="stripLinks" />
-        <label for="stripLinks">Strip Links
+        <label for="stripLinks"><span data-i18n="optStripLinks">Strip Links</span>
             <pre>Google</pre>
         </label>
     </div>
 
     <div class="radio-container" id="linkReferenceStyle">
-        <h3>Link Reference Style</h3>
+        <h3 data-i18n="optLinkReferenceStyle">Link Reference Style</h3>
         <input type="radio" name="linkReferenceStyle" id="full" value="full"  />
-        <label for="full">Full
+        <label for="full"><span data-i18n="optFull">Full</span>
             <pre>[Google][1]
 
 [1]: http://google.com</pre>
         </label>
         <input type="radio" name="linkReferenceStyle" id="collapsed" value="collapsed" />
-        <label for="collapsed">Collapsed
+        <label for="collapsed"><span data-i18n="optCollapsed">Collapsed</span>
             <pre>[Google][]
 
 [Google]: http://google.com</pre>
         </label>
         <input type="radio" name="linkReferenceStyle" id="shortcut" value="shortcut" />
-        <label for="shortcut">Shortcut
+        <label for="shortcut"><span data-i18n="optShortcut">Shortcut</span>
             <pre>[Google]
 
 [Google]: http://google.com</pre>
@@ -297,43 +294,43 @@ const helloWorld = () => {
     </div>
     
     <div class="radio-container" id="imageOptions">
-        <h3>Image Style</h3>
+        <h3 data-i18n="optImageStyle">Image Style</h3>
         <input type="radio" name="imageStyle" id="originalSource" value="originalSource" />
-        <label for="originalSource">Original Source
+        <label for="originalSource"><span data-i18n="optOriginalSource">Original Source</span>
             <pre>![](http://example.com/img/image.jpg)</pre>
         </label>
         <input type="radio" name="imageStyle" id="noImage" value="noImage" />
-        <label for="noImage">Strip Images
+        <label for="noImage"><span data-i18n="optStripImages">Strip Images</span>
             <pre> &nbsp; &nbsp; &nbsp; </pre>
         </label>
-        <p><strong>Note:</strong> The following only apply if Download Images is on.</p>
+        <p data-i18n-html="optNoteDownloadImages"><strong>Note:</strong> The following only apply if Download Images is on.</p>
         <input type="radio" name="imageStyle" id="markdown" value="markdown" />
-        <label for="markdown">Pure Markdown
+        <label for="markdown"><span data-i18n="optPureMarkdown">Pure Markdown</span>
             <pre>![](folder/image.jpg)</pre>
         </label>
         <input type="radio" name="imageStyle" id="base64" value="base64" />
-        <label for="base64">Base64 encoded
+        <label for="base64"><span data-i18n="optBase64Encoded">Base64 encoded</span>
             <pre>![](data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAFCAYAAACNbyblAAAAHElEQVQI12P4//8/w38GIAXDIBKE0DHxgljNBAAO9TXL0Y4OHwAAAABJRU5ErkJggg==)</pre>
         </label>
         <input type="radio" name="imageStyle" id="obsidian" value="obsidian" />
-        <label for="obsidian">Obsidian internal embed
+        <label for="obsidian"><span data-i18n="optObsidianEmbed">Obsidian internal embed</span>
             <pre>![[folder/image.jpg]]</pre>
         </label>
         <input type="radio" name="imageStyle" id="obsidian-nofolder" value="obsidian-nofolder" />
-        <label for="obsidian-nofolder">Obsidian internal embed (no folder prefix)
+        <label for="obsidian-nofolder"><span data-i18n="optObsidianEmbedNoFolder">Obsidian internal embed (no folder prefix)</span>
             <pre>![[image.jpg]]</pre>
         </label>
     </div>
 
     <div class="radio-container" id="imageRefOptions">
-        <h3>Image Reference Style</h3>
-        <p><strong>Note:</strong> The following only apply if Image Style is markdown (not Obsidian-styled).</p>
+        <h3 data-i18n="optImageRefStyle">Image Reference Style</h3>
+        <p data-i18n-html="optNoteImageRef"><strong>Note:</strong> The following only apply if Image Style is markdown (not Obsidian-styled).</p>
         <input type="radio" name="imageRefStyle" id="img-inlined" value="inlined" />
-        <label for="img-inlined">Inlined
+        <label for="img-inlined"><span data-i18n="optInlined">Inlined</span>
             <pre>![](address/of/image.jpg)</pre>
         </label>
         <input type="radio" name="imageRefStyle" id="img-referenced" value="referenced" />
-        <label for="img-referenced">Referenced
+        <label for="img-referenced"><span data-i18n="optReferenced">Referenced</span>
             <pre> ![][fig1]
 
 [fig1]: address/of/image.jpg</pre>
@@ -342,8 +339,8 @@ const helloWorld = () => {
 
     <div class="checkbox-container" id="turndownEscape-container">
         <input name="turndownEscape" id="turndownEscape" type="checkbox" />
-        <label for="turndownEscape">Escape Markdown Characters
-            <p><small>
+        <label for="turndownEscape"><span data-i18n="optEscapeMarkdown">Escape Markdown Characters</span>
+            <p><small data-i18n-html="optHelpEscape">
                 By default, backslashes (<code>\</code>) are used to escape 
                 Markdown characters in the HTML input. This ensures that these
                 characters are not interpreted as Markdown. For example, the
@@ -357,20 +354,21 @@ const helloWorld = () => {
 
     <hr>
     
-    <h2>Import / Export</h2>
+    <h2 data-i18n="optImportExport">Import / Export</h2>
 
     <div class="button-container">
-        <label for="import">Import from a previous backup</label> <br />
-        <div class="input-sizer"><button name="import" id="import"> Choose file...<input type="file" name="import-file" id="import-file" /></button> </div>
+        <label for="import" data-i18n="optImportFromBackup">Import from a previous backup</label> <br />
+        <div class="input-sizer"><button name="import" id="import"><span data-i18n="optChooseFile">Choose file...</span><input type="file" name="import-file" id="import-file" /></button> </div>
 
-        <label for="export">Export current options</label> <br />
-        <div class="input-sizer"><button name="export" id="export">Export</button></div>
+        <label for="export" data-i18n="optExportCurrentOptions">Export current options</label> <br />
+        <div class="input-sizer"><button name="export" id="export" data-i18n="optExport">Export</button></div>
     </div>
 
     <div id="spinner" style="display: none;"></div>
     <div id="status" class="status"></div>
 
     <script src="../browser-polyfill.min.js"></script>
+    <script src="../shared/i18n.js"></script>
     <script src="../shared/default-options.js"></script>
     <script src="../shared/context-menus.js"></script>
     <script src="options.js"></script>

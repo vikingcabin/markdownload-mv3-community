@@ -248,5 +248,6 @@ function showError(err) {
     // show the hidden elements
     document.getElementById("container").style.display = 'flex';
     document.getElementById("spinner").style.display = 'none';
-    cm.setValue(`Error clipping the page\n\n${err}`)
+    const errorTitle = i18nGetMessage('popupErrorClipping') || 'Error clipping the page';
+    cm.setValue(`${errorTitle}\n\n${err}`)
 }

@@ -75,6 +75,20 @@ Original project: [MarkDownload - Markdown Web Clipper](https://github.com/death
 * 当前工作区**不含第三方依赖**, 若需要执行 `npm run build`, 请先自行在 `markdownload_-_markdown_web_clipper-3.4.0/` 目录下 `npm install`。
 * 依赖版本由 `package.json` 与 `package-lock.json` 固定, 重新安装即可还原构建环境。
 
+**界面语言**: 同一份源码产出**两个固定语言包**, 每个包内部只保留一种语言, 界面语言固定、不随浏览器界面语言变化:
+
+* `dist/markdownload_-_markdown_web_clipper-3.5.0-zh_CN.zip`: 纯中文界面, manifest `default_locale` 为 `zh_CN`, `version_name` 为 `3.5.0-community-zh`。
+* `dist/markdownload_-_markdown_web_clipper-3.5.0-en.zip`: 纯英文界面, manifest `default_locale` 为 `en`, `version_name` 为 `3.5.0-community`。
+
+两个包由仓库根目录的 `build_packages.py` 从同一源码树生成 (纯 python3 标准库, 跨平台): 执行 `python3 build_packages.py` 重建两个包, `python3 build_packages.py --clean` 只清理中间构建树与旧包。界面文案统一维护在 `markdownload_-_markdown_web_clipper-3.4.0/_locales/` 下的 `messages.json` 里, 改完文案重跑脚本即可同步两个包。`dist/` 已在 `.gitignore` 中, 安装包不进仓库。版本号 `3.5.0` 为新增界面多语言能力, 走 minor。
+
+**UI language**: the source tree produces two fixed-language builds from one codebase; each zip contains only one locale and the interface language does not follow the browser:
+
+* `dist/markdownload_-_markdown_web_clipper-3.5.0-zh_CN.zip` — Chinese UI only, `default_locale` is `zh_CN`, `version_name` is `3.5.0-community-zh`.
+* `dist/markdownload_-_markdown_web_clipper-3.5.0-en.zip` — English UI only, `default_locale` is `en`, `version_name` is `3.5.0-community`.
+
+Both zips are generated from the same source tree by `build_packages.py` in the repository root (python3 standard library only, cross-platform): run `python3 build_packages.py` to rebuild both, or `python3 build_packages.py --clean` to remove the intermediate build trees and old zips. UI strings live in `markdownload_-_markdown_web_clipper-3.4.0/_locales/<lang>/messages.json`, so re-running the script after editing them keeps both builds in sync. `dist/` is git-ignored, the install packages are not committed. Version `3.5.0` is a minor bump for the new multi-language UI.
+
 ## 本仓库对上游文件的修改
 
 上游 MarkDownload 3.4.0 官方发行包中, 下列文件在本仓库中被修改, 其余文件未做改动。完整的改动说明另见 `NOTICE` 文件。

@@ -1,10 +1,11 @@
 {
   "manifest_version": 3,
-  "name": "MarkDownload - Markdown Web Clipper (Community MV3)",
-  "version": "3.4.1",
-  "version_name": "3.4.1-community",
+  "default_locale": "en",
+  "name": "__MSG_extName__",
+  "version": "3.5.0",
+  "version_name": "3.5.0-community",
   "author": "Gordon Pedsersen",
-  "description": "This extension works like a web clipper, but it downloads articles in markdown format.",
+  "description": "__MSG_extDesc__",
   "icons": {
     "16": "icons/favicon-16x16.png",
     "32": "icons/favicon-32x32.png",
@@ -51,31 +52,31 @@
       "suggested_key": {
         "default": "Alt+Shift+D"
       },
-      "description": "Save current tab as Markdown"
+      "description": "__MSG_cmdDownloadTabAsMarkdown__"
     },
     "copy_tab_as_markdown": {
       "suggested_key": {
         "default": "Alt+Shift+C"
       },
-      "description": "Copy current tab as Markdown to the clipboard"
+      "description": "__MSG_cmdCopyTabAsMarkdown__"
     },
     "copy_selection_as_markdown": {
-      "description": "Copy current selection as Markdown to the clipboard"
+      "description": "__MSG_cmdCopySelectionAsMarkdown__"
     },
     "copy_tab_as_markdown_link": {
       "suggested_key": {
         "default": "Alt+Shift+L"
       },
-      "description": "Copy current tab URL as Markdown link to the clipboard"
+      "description": "__MSG_cmdCopyTabAsMarkdownLink__"
     },
     "copy_selected_tab_as_markdown_link": {
-      "description": "Copy selected tabs URL as Markdown link to the clipboard"
+      "description": "__MSG_cmdCopySelectedTabsAsMarkdownLink__"
     },
     "copy_selection_to_obsidian": {
-      "description": "Copy current selection as Markdown to Obsidian"
+      "description": "__MSG_cmdCopySelectionToObsidian__"
     },
     "copy_tab_to_obsidian": {
-      "description": "Copy current tab as Markdown to Obsidian"
+      "description": "__MSG_cmdCopyTabToObsidian__"
     }
     
   },

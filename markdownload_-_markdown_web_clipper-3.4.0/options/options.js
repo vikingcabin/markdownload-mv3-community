@@ -64,7 +64,7 @@ const save = () => {
         })
         .then(() => {
             document.querySelectorAll(".status").forEach(statusEl => {
-                statusEl.textContent = "Options Saved 💾";
+                statusEl.textContent = i18nGetMessage('optOptionsSaved') || "Options Saved 💾";
                 statusEl.classList.remove('error');
                 statusEl.classList.add('success');
                 statusEl.style.opacity = 1;
@@ -99,7 +99,7 @@ const setCurrentChoice = result => {
     if (!browser.downloads) {
         options.downloadMode = 'contentLink';
         document.querySelectorAll("[name='downloadMode']").forEach(el => el.disabled = true)
-        document.querySelector('#downloadMode p').innerText = "The Downloas API is unavailable in this browser."
+        document.querySelector('#downloadMode p').innerText = i18nGetMessage('optDownloadsApiUnavailable') || "The Downloas API is unavailable in this browser."
     }
 
     const downloadImages = options.downloadImages && options.downloadMode == 'downloadsApi';

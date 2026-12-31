@@ -13,20 +13,21 @@
 <body>
   <div id="container">
     
-    <a href="#" class="button toggle" id="downloadImages"><i class="check"></i>Download Images</a>
-    <a href="/options/options.html" id="options" target="_blank">open options</a>
+    <a href="#" class="button toggle" id="downloadImages"><i class="check"></i><span data-i18n="popupDownloadImages">Download Images</span></a>
+    <a href="/options/options.html" id="options" target="_blank" data-i18n="popupOpenOptions">open options</a>
     <div class="row" id="clipOption">
-      <a href="#" class="button toggle" id="selected"><i class="check"></i>Selected Text</a>
-      <a href="#" class="button toggle" id="document"><i class="check"></i>Entire Document</a>
+      <a href="#" class="button toggle" id="selected"><i class="check"></i><span data-i18n="popupSelectedText">Selected Text</span></a>
+      <a href="#" class="button toggle" id="document"><i class="check"></i><span data-i18n="popupEntireDocument">Entire Document</span></a>
     </div>
-    <a href="#" class="button toggle" id="includeTemplate"><i class="check"></i>Include front/back template</a>
+    <a href="#" class="button toggle" id="includeTemplate"><i class="check"></i><span data-i18n="popupIncludeTemplate">Include front/back template</span></a>
     <input type="text" id="title"></input>
     <textarea id="md"></textarea>
-    <a href="#" class="button" id="download">Download</a>
-    <a href="#" class="button" id="downloadSelection">Download selected</a>
+    <a href="#" class="button" id="download" data-i18n="popupDownload">Download</a>
+    <a href="#" class="button" id="downloadSelection" data-i18n="popupDownloadSelected">Download selected</a>
   </div>
   <div id="spinner"></div>
   <script type="application/javascript" src="../browser-polyfill.min.js"></script>
+  <script type="application/javascript" src="../shared/i18n.js"></script>
   <script type="application/javascript" src="lib/codemirror.js"></script>
   <script type="application/javascript" src="lib/modes/markdown/markdown.js"></script>
   <script type="application/javascript" src="popup.js"></script>
